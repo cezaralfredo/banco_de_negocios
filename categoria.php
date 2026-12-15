@@ -46,7 +46,7 @@ include __DIR__ . '/includes/header.php';
   <div class="container section">
     <div class="category-grid all-categories">
       <?php foreach ($searchCats as $cat): ?>
-      <a class="category-card" href="categoria.php?categoria=<?= (int)$cat['id'] ?>"><span class="category-icon"><?= e($cat['icone'] ?? '✦') ?></span><b><?= e($cat['nome']) ?></b><small><?= e(t('list.see_ads')) ?></small></a>
+      <a class="category-card" href="categoria.php?categoria=<?= (int)$cat['id'] ?>"><span class="category-icon"><?= category_icon($cat['icone'] ?? '') ?></span><b><?= e($cat['nome']) ?></b><small><?= e(t('list.see_ads')) ?></small></a>
       <?php endforeach; ?>
     </div>
   </div>

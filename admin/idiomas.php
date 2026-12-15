@@ -190,7 +190,7 @@ include __DIR__ . '/includes/header.php';
         <?php foreach ($langs as $l): ?><a class="<?= $l['codigo'] === $trLang ? 'active' : '' ?>" href="?lang=<?= urlencode($l['codigo']) ?>#traducoes"><?= e($l['bandeira']) ?> <?= e(strtoupper($l['codigo'])) ?></a><?php endforeach; ?>
       </div>
     </div>
-    <div class="progress my-3" style="height:8px" role="progressbar" aria-valuenow="<?= $total ? round($done / $total * 100) : 0 ?>" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:<?= $total ? round($done / $total * 100) : 0 ?>%;background:#9f1549"></div></div>
+    <div class="progress my-3" style="height:8px" role="progressbar" aria-valuenow="<?= $total ? round($done / $total * 100) : 0 ?>" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:<?= $total ? round($done / $total * 100) : 0 ?>%"></div></div>
     <?php if (!$showContent): ?><p class="notice success">Este é o idioma padrão: aqui você pode ajustar os textos da interface. O conteúdo cadastrado (banners, páginas, rodapé…) é editado diretamente em cada módulo.</p><?php endif; ?>
     <form class="admin-filter" method="get" action="idiomas.php#traducoes">
       <input type="hidden" name="lang" value="<?= e($trLang) ?>">

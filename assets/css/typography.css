@@ -1,26 +1,31 @@
 /* ==========================================================================
-   Tipografia do site (v8) — hierarquia inspirada no Velzon
-   Base de leitura 15px · textos de apoio 13px · mínimo 12px
-   Títulos com peso 600 (sem 800), entrelinha 1.25; textos com entrelinha 1.6.
+   Tipografia do site — sistema único para todos os temas
+   Duas famílias apenas, definidas pelo tema ativo:
+     --heading-font (títulos)  ·  --site-font (texto, botões, formulários)
+   Hierarquia (passo mínimo de 2px entre níveis):
+     banner 46 › H1 36 › H2 28 › H3 22 › destaque/H4 19 › corpo 17 › apoio 15 › auxiliar 13
+   (celular: banner 30 › H1 28 › H2 24 · corpo 16)
+   Entrelinha: textos 1.6 (1.5–1.7) · títulos 1.2–1.3. Pesos: 400/500/600.
    Todas as medidas vêm destas variáveis: ajuste aqui para mudar o site inteiro.
    ========================================================================== */
 :root{
-  --fs-xs:.75rem;     /* 12px — selos, datas, notas */
-  --fs-sm:.8125rem;   /* 13px — textos de apoio, metadados, rodapé */
-  --fs-base:.9375rem; /* 15px — texto padrão */
-  --fs-md:1rem;       /* 16px — destaque, leitura longa */
-  --fs-lg:1.125rem;   /* 18px — títulos de card grandes */
-  --fs-h4:1.0625rem;  /* 17px — títulos de cards */
-  --fs-h3:1.25rem;    /* 20px */
-  --fs-h2:1.5rem;     /* 24px — títulos de seção */
-  --fs-h1:2rem;       /* 32px — título de página */
-  --fs-display:2.375rem; /* 38px — título do banner */
+  --fs-xs:.8125rem;   /* 13px — auxiliar: selos, datas, notas */
+  --fs-sm:.9375rem;   /* 15px — apoio: menus, metadados, cards, rodapé, botões */
+  --fs-base:1.0625rem;/* 17px — corpo do texto */
+  --fs-md:1.0625rem;  /* 17px — leitura longa (com entrelinha maior) */
+  --fs-lg:1.1875rem;  /* 19px — destaque, subtítulo do banner */
+  --fs-h4:1.1875rem;  /* 19px — títulos de cards */
+  --fs-h3:1.375rem;   /* 22px */
+  --fs-h2:1.75rem;    /* 28px — títulos de seção */
+  --fs-h1:2.25rem;    /* 36px — título de página */
+  --fs-display:2.875rem; /* 46px — título do banner */
   --fw-regular:400;--fw-medium:500;--fw-semibold:600;
   --lh-text:1.6;--lh-head:1.25;
   --text-muted-c:#5f6b7d;
 }
-body{font-size:var(--fs-base);line-height:var(--lh-text);font-weight:var(--fw-regular);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,h4,h5,h6{font-weight:var(--fw-semibold);line-height:var(--lh-head);letter-spacing:-.01em}
+body{font-family:var(--site-font);font-feature-settings:'cv11','ss03';font-size:var(--fs-base);line-height:var(--lh-text);font-weight:var(--fw-regular);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,h5,h6{font-family:var(--heading-font);font-weight:var(--fw-semibold);line-height:var(--lh-head);letter-spacing:-.01em}
+h1{font-size:var(--fs-h1)}h2{font-size:var(--fs-h2)}h3{font-size:var(--fs-h3)}h4{font-size:var(--fs-h4)}h5,h6{font-size:var(--fs-base)}
 p{margin-bottom:.9em}
 small{font-size:var(--fs-sm)}
 .btn{font-size:var(--fs-sm);font-weight:var(--fw-medium);letter-spacing:0;padding:.6rem 1.25rem}
@@ -31,25 +36,25 @@ small{font-size:var(--fs-sm)}
 .quick-search input{font-size:var(--fs-sm)}
 .lang-control .lang-toggle{font-size:var(--fs-xs)}
 .brand strong{font-weight:var(--fw-semibold);font-size:1.25rem;letter-spacing:.01em}
-.brand small{font-family:var(--site-font,'Hanken Grotesk',Arial,sans-serif)!important;font-size:var(--fs-xs)!important;font-weight:var(--fw-regular)!important;margin-top:4px;letter-spacing:.02em}
+.brand small{font-family:var(--site-font)!important;font-size:var(--fs-xs)!important;font-weight:var(--fw-regular)!important;margin-top:4px;letter-spacing:.02em}
 .site-header nav a{font-size:var(--fs-sm);font-weight:var(--fw-medium)}
 .submenu a{font-size:var(--fs-sm)!important}
 
 /* Banner */
-.hero h1,.hero .h1-like{font-size:var(--fs-display);font-weight:var(--fw-semibold);line-height:1.18;letter-spacing:-.02em}
-.hero .hero-sub{font-size:var(--fs-md);line-height:1.55}
+.hero h1,.hero .h1-like{font-size:var(--fs-display);font-weight:var(--fw-semibold);line-height:1.15;letter-spacing:-.02em;max-width:22ch}
+.hero .hero-copy>p.hero-sub{font-size:var(--fs-lg);line-height:1.55;max-width:30em;opacity:.92}
 .hero-actions .btn{font-size:var(--fs-base);padding:.7rem 1.4rem}
-.hero-benefit-list b{font-size:var(--fs-base);font-weight:var(--fw-semibold)}
-.hero-benefit-list small{font-size:var(--fs-sm)}
-.hero-ad-info b{font-size:.875rem;font-weight:var(--fw-semibold)}
-.hero-ad-info small{font-size:var(--fs-xs)}
+.hero-benefit-list b{font-size:var(--fs-base);font-weight:var(--fw-semibold);line-height:1.3}
+.hero-benefit-list small{font-size:var(--fs-sm);line-height:1.4}
+.hero-ad-info b{font-size:var(--fs-sm);font-weight:var(--fw-semibold);line-height:1.3}
+.hero-ad-info small{font-size:var(--fs-xs);line-height:1.45}
 
 /* Busca */
 .search-card h2{font-size:var(--fs-h2);font-weight:var(--fw-semibold)}
-.search-card>p{font-size:var(--fs-sm)}
+.search-card>p{font-size:var(--fs-sm);color:var(--text-muted-c)}
 .alphabet a{font-size:var(--fs-sm);font-weight:var(--fw-medium)}
-.advanced-search label{font-size:var(--fs-sm);height:44px}
-.advanced-search input,.advanced-search select{font-size:var(--fs-base)}
+.advanced-search label{font-size:var(--fs-sm);height:48px}
+.advanced-search input,.advanced-search select{font-size:var(--fs-sm)}
 .advanced-search .btn{font-size:var(--fs-base)}
 .popular{font-size:var(--fs-sm)}
 .popular a{font-size:var(--fs-sm)}
@@ -61,15 +66,15 @@ small{font-size:var(--fs-sm)}
 .section h2,.section-heading h2{font-size:var(--fs-h2);font-weight:var(--fw-semibold);margin-bottom:.35rem}
 .section-heading p{font-size:var(--fs-base);color:var(--text-muted-c)}
 .section-heading>a{font-size:var(--fs-sm);font-weight:var(--fw-medium)}
-.category-card b{font-size:var(--fs-sm);font-weight:var(--fw-semibold)}
+.category-card b{font-size:var(--fs-sm);font-weight:var(--fw-semibold);line-height:1.3}
 .category-card small{font-size:var(--fs-xs);font-weight:var(--fw-medium)}
-.ad-content h3{font-size:var(--fs-h4);font-weight:var(--fw-semibold);margin-bottom:.15rem}
+.ad-content h3{font-size:var(--fs-h4);font-weight:var(--fw-semibold);line-height:1.3;margin-bottom:.2rem}
 .ad-content strong{font-size:var(--fs-xs);font-weight:var(--fw-semibold);text-transform:uppercase;letter-spacing:.04em;color:var(--wine)}
-.ad-content p{font-size:var(--fs-sm);line-height:1.55;color:var(--text-muted-c)}
+.ad-content p{font-size:var(--fs-sm);line-height:1.6;color:var(--text-muted-c)}
 .ad-content>span{font-size:var(--fs-sm)}
 .ad-actions .btn{font-size:var(--fs-sm);padding:.45rem .9rem}
-.news-card h3{font-size:var(--fs-h4);font-weight:var(--fw-semibold)}
-.news-card p{font-size:var(--fs-sm);line-height:1.55}
+.news-card h3{font-size:var(--fs-h4);font-weight:var(--fw-semibold);line-height:1.3}
+.news-card p{font-size:var(--fs-sm);line-height:1.6;color:var(--text-muted-c)}
 .news-row h2{font-size:var(--fs-h3);font-weight:var(--fw-semibold)}
 .news-row p{font-size:var(--fs-base)}
 .news-row time,.news-card time{font-size:var(--fs-xs);font-weight:var(--fw-semibold);letter-spacing:.03em}
@@ -77,14 +82,17 @@ small{font-size:var(--fs-sm)}
 
 /* Promoção */
 .cta h2{font-size:var(--fs-h2);font-weight:var(--fw-semibold)}
-.cta p,.cta li{font-size:var(--fs-base);line-height:1.6}
+.cta p{font-size:var(--fs-base);line-height:1.6}
+.cta li{font-size:var(--fs-sm);line-height:1.6}
 
 /* Páginas internas */
-.page-hero h1,.profile-hero h1{font-size:var(--fs-h1);font-weight:var(--fw-semibold)}
+.page-hero h1,.profile-hero h1{font-size:var(--fs-h1);font-weight:var(--fw-semibold);line-height:1.2}
 .page-hero p,.profile-hero strong{font-size:var(--fs-base)}
-.profile-body h2,.page-content h2{font-size:var(--fs-h3);font-weight:var(--fw-semibold)}
-.page-content h3,.profile-blog h3{font-size:var(--fs-lg);font-weight:var(--fw-semibold)}
-.page-content,.profile-body p{font-size:var(--fs-md);line-height:1.75}
+.profile-body h2,.page-content h2{font-size:var(--fs-h3);font-weight:var(--fw-semibold);margin:1.6em 0 .5em}
+.page-content h3,.profile-blog h3{font-size:var(--fs-lg);font-weight:var(--fw-semibold);margin:1.4em 0 .4em}
+.page-content,.profile-body p,.page-content li{font-size:var(--fs-md);line-height:1.7}
+.page-content li{margin-bottom:.35em}
+.page-content blockquote{font-size:var(--fs-lg);line-height:1.55;border-left:3px solid var(--wine);padding:.25em 0 .25em 1.1em;margin:1.4em 0;color:var(--ink)}
 .lead-text{font-size:var(--fs-lg)!important;line-height:1.6;font-weight:var(--fw-regular)!important}
 .profile-sidebar h2{font-size:var(--fs-lg);font-weight:var(--fw-semibold)}
 .sidebar-ad strong{font-size:var(--fs-sm);font-weight:var(--fw-semibold);line-height:1.35}
@@ -102,7 +110,7 @@ small{font-size:var(--fs-sm)}
 /* Rodapé e cookies */
 .site-footer h4{font-size:var(--fs-base);font-weight:var(--fw-semibold);margin-bottom:.75rem}
 .site-footer p,.site-footer a{font-size:var(--fs-sm);line-height:1.7}
-.footer-bottom{font-size:var(--fs-xs)}
+.footer-bottom{font-size:var(--fs-xs);line-height:1.5}
 .cookie-copy strong{font-size:var(--fs-base);font-weight:var(--fw-semibold)}
 .cookie-copy p{font-size:var(--fs-sm)}
 .cookie-actions .btn{font-size:var(--fs-sm)}
@@ -111,11 +119,21 @@ small{font-size:var(--fs-sm)}
 .a11y-row{font-size:var(--fs-sm);font-weight:var(--fw-medium)}
 
 @media(max-width:900px){
-  :root{--fs-display:2rem;--fs-h1:1.75rem;--fs-h2:1.375rem}
+  :root{--fs-display:2.25rem;--fs-h1:2rem;--fs-h2:1.625rem} /* 36 · 32 · 26 */
 }
 @media(max-width:600px){
-  :root{--fs-display:1.75rem;--fs-h1:1.5rem;--fs-h2:1.25rem;--fs-h3:1.125rem}
-  .hero .hero-sub{font-size:var(--fs-base)}
+  :root{--fs-display:1.875rem;--fs-h1:1.75rem;--fs-h2:1.5rem;--fs-h3:1.25rem;--fs-base:1rem;--fs-md:1rem;--fs-lg:1.0625rem} /* 30 · 28 · 24 · H3 20 · 17 · corpo 16 · apoio 15 · aux 13 */
   .section-heading{flex-wrap:wrap;align-items:flex-start;gap:.35rem 1rem}
   .section-heading>:first-child{flex:1 1 100%}
 }
+
+/* Tamanho mínimo: elementos do CSS legado (style.css) que ainda usavam 8–11px */
+.eyebrow,.hero-benefits,.hero-benefits b,.hero-benefits small,.floating-list>div,.floating-list small,
+.phone-mockup,.hero-ad-mini small,.badge-always,.identity-previews figcaption,.brand small{font-size:var(--fs-xs)}
+.popular,.alphabet a,.top-actions,.lang-control,.topbar,.ad-actions .btn,.cookie-actions .btn,.section-heading>a{font-size:var(--fs-sm)}
+.ad-content p,.ad-content>span,.cta p,.cta li,.cookie-copy p,.site-footer p,.site-footer a{line-height:1.6}
+@media(max-width:520px){.topbar,.lang-control,.top-actions{font-size:var(--fs-xs)}}
+
+/* Texto corrido (notícias, páginas, perfis): tom escuro para leitura longa — contraste ≈ 10:1 */
+.page-content p,.page-content li,.page-content td,.profile-body p{color:#334155}
+.page-content strong,.profile-body strong{color:var(--ink,#14243b);font-weight:var(--fw-semibold)}

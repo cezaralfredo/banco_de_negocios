@@ -7,6 +7,6 @@
     "cor_primaria": "#9f1549", "cor_primaria_escura": "#74152f", "cor_destaque": "#ef5d98",
     "cor_titulos": "#09213a", "cor_texto": "#14243b", "cor_fundo": "#ffffff", "cor_superficie": "#ffffff",
     "cor_rodape": "#081b2d", "hero_inicio": "#081f31", "hero_fim": "#6e183b",
-    "fonte_texto": "Hanken Grotesk", "fonte_titulos": "Poppins", "raio": 14, "botoes": "pilula", "largura": "larga"
+    "fonte_texto": "Inter", "fonte_titulos": "Poppins", "raio": 14, "botoes": "pilula", "largura": "larga"
   }
 }

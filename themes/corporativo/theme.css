@@ -4,7 +4,7 @@
 .category-icon{border-radius:10px!important;background:var(--wine)!important}
 .category-card:nth-child(2n) .category-icon{background:var(--pink)!important}
 .site-header{border-bottom:1px solid #e3e8f2}
-.site-header nav a{text-transform:uppercase;letter-spacing:.4px;font-size:12px}
+.site-header nav a{text-transform:uppercase;letter-spacing:.4px;font-size:var(--fs-xs)}
 .hero h1,.hero .h1-like{letter-spacing:-.4px;font-weight:700}
 .eyebrow{color:#9cc2ff}
 .cta{background:#eaf1ff}

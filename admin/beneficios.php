@@ -77,7 +77,7 @@ include __DIR__ . '/includes/header.php';
         <?php foreach ($items as $b): $active = (int)$b['id'] === $editId; ?>
           <tr class="<?= $active ? 'is-active-row' : '' ?>">
             <td><?= (int)$b['ordem'] ?></td>
-            <td class="text-center" style="color:#9f1549"><?= svg_icon($b['icone'], 'icon-pick') ?></td>
+            <td class="text-center"><?= svg_icon($b['icone'], 'icon-pick') ?></td>
             <td><strong><?= e($b['titulo']) ?></strong></td>
             <td><?= e($b['subtitulo']) ?></td>
             <td><span class="status status-<?= $b['ativo'] ? 'ativo' : 'inativo' ?>"><?= $b['ativo'] ? 'Visível' : 'Oculto' ?></span></td>

@@ -39,7 +39,7 @@ include __DIR__ . '/includes/header.php';
   <?php endif; ?>
   <div class="profile-layout">
     <article>
-      <div class="profile-hero" style="<?= !empty($page['imagem']) ? "background-image:linear-gradient(90deg,rgba(8,31,49,.85),rgba(8,31,49,.2)),url('" . e($page['imagem']) . "')" : '' ?>">
+      <div class="profile-hero" style="<?= !empty($page['imagem']) ? "background-image:linear-gradient(90deg,rgba(8,31,49,.92) 0%,rgba(8,31,49,.7) 50%,rgba(8,31,49,.1) 100%),url('" . e($page['imagem']) . "')" : '' ?>">
         <div class="profile-logo"><?= svg_icon('site', 'icon-hero-logo') ?></div>
         <div><p class="eyebrow"><?= e(mb_strtoupper($siteName)) ?></p><h1><?= e($title) ?></h1></div>
       </div>

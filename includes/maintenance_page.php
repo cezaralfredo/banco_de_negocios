@@ -26,16 +26,16 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:var(-
   background:radial-gradient(circle at 80% 10%,color-mix(in srgb,var(--pink,#ef5d98) 35%,transparent),transparent 35%),linear-gradient(120deg,var(--hero-from,#081f31),var(--hero-to,#6e183b))}
 .box{width:min(640px,100%);text-align:center}
 .logo{max-height:64px;max-width:220px;margin-bottom:28px;background:#fff;padding:10px 16px;border-radius:12px}
-.site{font-family:var(--heading-font,inherit);font-weight:800;font-size:22px;letter-spacing:.5px;margin-bottom:28px}
+.site{font-family:var(--heading-font,inherit);font-weight:600;font-size:22px;letter-spacing:.5px;margin-bottom:28px}
 .illu{max-width:100%;max-height:260px;border-radius:16px;margin-bottom:24px}
 .icon{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
-h1{font-family:var(--heading-font,inherit);font-size:clamp(28px,5vw,42px);margin:0 0 12px;line-height:1.15}
+h1{font-family:var(--heading-font,inherit);font-size:clamp(28px,5vw,42px);margin:0 0 12px;line-height:1.2}
 p{font-size:18px;line-height:1.6;opacity:.92;margin:0 auto 22px;max-width:520px}
 .count{display:flex;justify-content:center;gap:12px;margin:26px 0}
 .count div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 6px;min-width:76px}
 .count b{display:block;font-size:30px}.count small{font-size:12px;opacity:.8;text-transform:uppercase;letter-spacing:1px}
 a{color:#fff;font-weight:700}
-.preview{position:fixed;top:0;left:0;right:0;background:#ffb703;color:#1d1d1d;font:600 13px Arial;padding:8px;text-align:center}
+.preview{position:fixed;top:0;left:0;right:0;background:#ffb703;color:#1d1d1d;font:600 14px var(--site-font,Arial);padding:8px;text-align:center}
 .preview a{color:#1d1d1d}
 </style>
 </head>

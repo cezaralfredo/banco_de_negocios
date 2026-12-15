@@ -7,39 +7,46 @@ require_admin();
 $current_admin = basename($_SERVER['PHP_SELF']);
 $me = current_user();
 
-/* Menu do painel: arquivo => [ícone, rótulo, permissão necessária para ver a página] */
+/* Menu do painel: arquivo => [ícone SVG (svg_icon), rótulo, permissão necessária para ver a página] */
+// Agrupado por função. As chaves 'Conteúdo', 'Aparência' e 'Sistema' são mantidas para plugins que usam o filtro admin_menu.
 $adminNav = [
+    'Visão geral' => [
+        'dashboard.php' => ['dashboard', 'Dashboard', 'acessar:painel'],
+    ],
     'Conteúdo' => [
-        'dashboard.php' => ['▦', 'Dashboard', 'acessar:painel'],
-        'gerenciar_anuncios.php' => ['▣', 'Anúncios', 'ler:anuncios'],
-        'gerenciar_categorias.php' => ['◉', 'Categorias', 'ler:categorias'],
-        'gerenciar_noticias.php' => ['✎', 'Notícias', 'ler:noticias'],
-        'configuracoes.php' => ['▤', 'Páginas', 'ler:paginas'],
-        'midia.php' => ['🖼', 'Biblioteca de mídia', 'ler:midia'],
-        'gerenciar_banners.php' => ['▰', 'Banners e slider', 'ler:banners'],
-        'beneficios.php' => ['★', 'Textos do banner', 'ler:banners'],
-        'promocao.php' => ['▥', 'Promoção da home', 'ler:promocao'],
+        'gerenciar_anuncios.php' => ['megafone', 'Anúncios', 'ler:anuncios'],
+        'gerenciar_categorias.php' => ['tag', 'Categorias', 'ler:categorias'],
+        'gerenciar_noticias.php' => ['jornal', 'Notícias', 'ler:noticias'],
+        'configuracoes.php' => ['conteudo', 'Páginas', 'ler:paginas'],
+        'midia.php' => ['imagem', 'Biblioteca de mídia', 'ler:midia'],
+    ],
+    'Página inicial' => [
+        'gerenciar_banners.php' => ['slides', 'Banners e slider', 'ler:banners'],
+        'beneficios.php' => ['texto', 'Textos do banner', 'ler:banners'],
+        'promocao.php' => ['presente', 'Promoção da home', 'ler:promocao'],
     ],
     'Aparência' => [
-        'temas.php' => ['◒', 'Temas e layout', 'gerenciar:temas'],
-        'menu.php' => ['☷', 'Menu principal', 'ler:menu'],
-        'rodape.php' => ['▁', 'Rodapé e redes sociais', 'ler:rodape'],
-        'idiomas.php' => ['🌐', 'Idiomas e traduções', 'ler:idiomas'],
+        'temas.php' => ['aparencia', 'Temas e layout', 'gerenciar:temas'],
+        'menu.php' => ['menu', 'Menu principal', 'ler:menu'],
+        'rodape.php' => ['rodape', 'Rodapé e redes sociais', 'ler:rodape'],
+        'idiomas.php' => ['idioma', 'Idiomas e traduções', 'ler:idiomas'],
+    ],
+    'Usuários e acesso' => [
+        'gerenciar_usuarios.php' => ['pessoas', 'Usuários', 'gerenciar:usuarios'],
+        'papeis.php' => ['escudo', 'Papéis e permissões', 'gerenciar:papeis'],
+        'clientes.php' => ['predio', 'Clientes', 'gerenciar:clientes'],
     ],
     'Sistema' => [
-        'configuracoes_gerais.php' => ['⚙', 'Configurações globais', 'gerenciar:configuracoes'],
-        'gerenciar_usuarios.php' => ['♟', 'Usuários', 'gerenciar:usuarios'],
-        'papeis.php' => ['🔐', 'Papéis e permissões', 'gerenciar:papeis'],
-        'manutencao.php' => ['🔧', 'Modo de manutenção', 'gerenciar:manutencao'],
-        'backup.php' => ['💾', 'Backup', 'gerenciar:backup'],
-        'auditoria.php' => ['📋', 'Logs de auditoria', 'ler:auditoria'],
-        'lixeira.php' => ['🗑', 'Lixeira', 'ler:lixeira'],
-        'plugins.php' => ['🧩', 'Plugins', 'gerenciar:plugins'],
-        'clientes.php' => ['🏢', 'Clientes', 'gerenciar:clientes'],
+        'configuracoes_gerais.php' => ['ajustes', 'Configurações globais', 'gerenciar:configuracoes'],
+        'plugins.php' => ['plugins', 'Plugins', 'gerenciar:plugins'],
+        'manutencao.php' => ['ferramenta', 'Modo de manutenção', 'gerenciar:manutencao'],
+        'backup.php' => ['banco', 'Backup', 'gerenciar:backup'],
+        'auditoria.php' => ['lista', 'Logs de auditoria', 'ler:auditoria'],
+        'lixeira.php' => ['lixeira', 'Lixeira', 'ler:lixeira'],
     ],
 ];
 foreach (plugin_admin_pages() as $pp) $adminNav['Plugins']['plugin.php?p=' . $pp['slug']] = [$pp['icon'], $pp['title'], $pp['perm']];
-$adminNav['Ajuda'] = ['ajuda.php' => ['?', 'Guia do administrador', 'acessar:painel'], 'minha_conta.php' => ['◔', 'Minha conta', 'acessar:painel']];
+$adminNav['Ajuda'] = ['ajuda.php' => ['livro', 'Guia do administrador', 'acessar:painel'], 'minha_conta.php' => ['usuario', 'Minha conta', 'acessar:painel']];
 $adminNav = apply_filters('admin_menu', $adminNav);
 
 // Permissão exigida pela página atual (definida na página com $admin_perm ou no menu acima)

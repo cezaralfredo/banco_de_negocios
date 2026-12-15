@@ -1,7 +1,8 @@
 <?php
 $pdo = $pdo ?? null;
 $footerName = setting($pdo, 'site_name', 'Banco de Negócios');
-$footerLogo = setting($pdo, 'site_logo', '');
+$footerLogoLight = setting($pdo, 'site_logo_rodape', '');
+$footerLogo = $footerLogoLight ?: setting($pdo, 'site_logo', '');
 $footerShowLogo = setting($pdo, 'footer_show_logo', '1') === '1';
 $footerSlogan = tc('footer_slogan', setting($pdo, 'footer_slogan', 'Conectando pessoas, negócios e oportunidades.'));
 $footerEmail = setting($pdo, 'footer_email', 'contato@bancodenegocios.com.br');
@@ -36,7 +37,7 @@ $cookieVersion = setting($pdo, 'cookie_version', '1');
   <div class="container footer-grid">
     <div>
       <?php if ($footerLogo && $footerShowLogo): ?>
-        <img class="site-logo footer-logo" src="<?= e($footerLogo) ?>" alt="<?= e($footerName) ?>">
+        <img class="site-logo footer-logo<?= $footerLogoLight ? ' is-light' : '' ?>" src="<?= e($footerLogo) ?>" alt="<?= e($footerName) ?>">
       <?php else: ?>
         <a class="brand brand-light" href="index.php"><strong><?= e(mb_strtoupper($footerName)) ?></strong><small><?= e(tc('site_tagline', setting($pdo, 'site_tagline', 'Conectando oportunidades'))) ?></small></a>
       <?php endif; ?>

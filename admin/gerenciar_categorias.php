@@ -68,7 +68,7 @@ include __DIR__ . '/includes/header.php';
         <input type="hidden" name="id" value="<?= $editId ?>">
         <div class="form-grid-2">
           <label>Nome<input name="nome" required value="<?= e($edit['nome'] ?? '') ?>"></label>
-          <label>Ícone <small class="muted">Emoji ou símbolo</small><input name="icone" maxlength="10" value="<?= e($edit['icone'] ?? '✦') ?>"></label>
+          <label>Ícone <small class="muted">Nome do ícone (grafico, foguete, loja, sacola, ferramenta, aperto, documento, chip, maleta) ou emoji</small><input name="icone" maxlength="20" value="<?= e($edit['icone'] ?? '✦') ?>"></label>
         </div>
         <label>Slug <small class="muted">Deixe vazio para gerar a partir do nome.</small><input name="slug" pattern="[a-z0-9-]*" value="<?= e($edit['slug'] ?? '') ?>"></label>
         <label class="check-row"><input type="checkbox" name="destaque" value="1" <?= !empty($edit['destaque']) ? 'checked' : '' ?>> Exibir em Categorias em destaque</label>
@@ -82,7 +82,7 @@ include __DIR__ . '/includes/header.php';
         <tbody>
         <?php foreach ($cats as $c): $active = (int)$c['id'] === $editId; ?>
           <tr class="<?= $active ? 'is-active-row' : '' ?>"<?= $active ? ' aria-current="true"' : '' ?>>
-            <td class="fs-5"><?= e($c['icone']) ?></td>
+            <td class="fs-5 cat-icon-cell"><?= category_icon($c['icone'], 'icon') ?></td>
             <td><strong><?= e($c['nome']) ?></strong><?php if ($active): ?> <span class="edit-badge sm">Editando</span><?php endif; ?></td>
             <td><?= e($c['slug'] ?? '') ?></td>
             <td><?= !empty($c['destaque']) ? '<span class="status status-ativo">Sim</span>' : '<span class="status status-inativo">Não</span>' ?></td>

@@ -41,33 +41,31 @@ if ($token !== '') {
         $sent = true; // mesma resposta para e-mails existentes ou não (evita enumeração)
     }
 }
-?><!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Recuperar senha | <?= e($site) ?></title>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(asset('assets/css/admin.css', '../')) ?>">
-<style>:root{--wine:<?= e(theme_var('cor_primaria', '#9f1549')) ?>}.login-page{background:linear-gradient(135deg,<?= e(theme_var('hero_inicio', '#09213a')) ?>,<?= e(theme_var('cor_primaria', '#9f1549')) ?>)}</style>
-</head><body class="login-page"><main class="login-box">
-<h1><?= $token !== '' ? 'Criar nova senha' : 'Recuperar senha' ?></h1>
-<?php if ($erro): ?><p class="notice error" role="alert"><?= e($erro) ?></p><?php endif; ?>
-<?php if ($sent): ?>
-  <p class="notice success">Se o e-mail estiver cadastrado, você receberá um link para criar uma nova senha em instantes.</p>
-<?php elseif ($token !== '' && empty($row)): ?>
-  <p><a href="esqueci_senha.php">Solicitar um novo link</a></p>
-<?php elseif ($token !== ''): ?>
-  <form class="admin-form" method="post" style="padding:0">
-    <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"><input type="hidden" name="token" value="<?= e($token) ?>">
-    <label>Nova senha<input type="password" name="senha" required minlength="8" autocomplete="new-password"></label>
-    <label>Confirmar nova senha<input type="password" name="confirmacao" required minlength="8" autocomplete="new-password"></label>
-    <button class="btn btn-primary">Salvar nova senha</button>
-  </form>
-<?php else: ?>
-  <p class="muted">Informe o e-mail da sua conta. Enviaremos um link para criar uma nova senha.</p>
-  <form class="admin-form" method="post" style="padding:0">
-    <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-    <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
-    <button class="btn btn-primary">Enviar link</button>
-  </form>
-<?php endif; ?>
-<p class="muted mt-3"><a href="index.php" style="color:var(--wine);font-weight:700">← Voltar ao login</a></p>
-</main></body></html>
+require_once __DIR__ . '/includes/auth_layout.php';
+auth_layout_open($token !== '' ? 'Criar nova senha' : 'Recuperar senha');
+?>
+      <h1><?= $token !== '' ? 'Criar nova senha' : 'Recuperar senha' ?></h1>
+      <?php if ($erro): ?><p class="notice error" role="alert"><?= e($erro) ?></p><?php endif; ?>
+      <?php if ($sent): ?>
+        <p class="notice success" role="status">Se o e-mail estiver cadastrado, você receberá um link para criar uma nova senha em instantes.</p>
+      <?php elseif ($token !== '' && empty($row)): ?>
+        <p class="muted">Este link expirou ou já foi usado.</p>
+        <p><a class="btn btn-primary" href="esqueci_senha.php">Solicitar um novo link</a></p>
+      <?php elseif ($token !== ''): ?>
+        <p class="muted">Escolha uma senha com pelo menos 8 caracteres.</p>
+        <form class="admin-form" method="post">
+          <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>"><input type="hidden" name="token" value="<?= e($token) ?>">
+          <label>Nova senha<input type="password" name="senha" required minlength="8" autocomplete="new-password"></label>
+          <label>Confirmar nova senha<input type="password" name="confirmacao" required minlength="8" autocomplete="new-password"></label>
+          <button class="btn btn-primary" type="submit">Salvar nova senha</button>
+        </form>
+      <?php else: ?>
+        <p class="muted">Informe o e-mail da sua conta. Enviaremos um link para criar uma nova senha.</p>
+        <form class="admin-form" method="post">
+          <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+          <label>E-mail<input type="email" name="email" required autocomplete="email" placeholder="voce@empresa.com.br"></label>
+          <button class="btn btn-primary" type="submit">Enviar link</button>
+        </form>
+      <?php endif; ?>
+      <div class="auth-links"><a href="index.php">← Voltar ao login</a></div>
+<?php auth_layout_close(); ?>

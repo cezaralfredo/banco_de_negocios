@@ -65,7 +65,7 @@ include __DIR__ . '/includes/header.php';
         $effect = $banner['efeito'] ?? 'padrao';
         if (!in_array($effect, ['fade', 'slide', 'zoom', 'none'], true)) $effect = $slider['effect'];
         $bid = (int)$banner['id'];
-        $bg = !empty($banner['imagem_fundo']) ? "background-image:linear-gradient(90deg,rgba(8,31,49,.93) 0%,rgba(20,66,76,.76) 55%,rgba(110,24,59,.58) 100%),url('" . e($banner['imagem_fundo']) . "')" : '';
+        $bg = !empty($banner['imagem_fundo']) ? "background-image:linear-gradient(90deg,rgba(8,31,49,.94) 0%,rgba(8,31,49,.78) 42%,rgba(8,31,49,.15) 68%,rgba(8,31,49,0) 100%),url('" . e($banner['imagem_fundo']) . "')" : '';
         $btnLink = $banner['link_botao'] ?: 'cadastro.php';
     ?>
     <article class="banner-slide banner-effect-<?= e($effect) ?><?= $i === 0 ? ' is-active' : '' ?>" data-banner-slide data-duration="<?= max(2, (int)($banner['duracao_segundos'] ?? 5)) ?>" aria-roledescription="slide" aria-label="<?= $i + 1 ?> / <?= count($banners) ?>"<?= $i === 0 ? '' : ' aria-hidden="true"' ?> style="<?= $bg ?>">
@@ -127,7 +127,7 @@ include __DIR__ . '/includes/header.php';
   </div>
   <div class="category-grid">
     <?php foreach ($cats as $cat): ?>
-    <a class="category-card" href="categoria.php?categoria=<?= (int)$cat['id'] ?>"><span class="category-icon"><?= e($cat['icone'] ?? '✦') ?></span><b><?= e($cat['nome']) ?></b><small><?= e(t('home.see_more')) ?></small></a>
+    <a class="category-card" href="categoria.php?categoria=<?= (int)$cat['id'] ?>"><span class="category-icon"><?= category_icon($cat['icone'] ?? '') ?></span><b><?= e($cat['nome']) ?></b><small><?= e(t('home.see_more')) ?></small></a>
     <?php endforeach; ?>
   </div>
 </section>

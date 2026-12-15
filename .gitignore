@@ -15,3 +15,7 @@ Thumbs.db
 ehthumbs.db
 .vscode/
 .idea/
+
+# Dumps de banco gerados pelo sistema
+storage/*/backups/*.sql
+storage/*/backups/*.sql.sig

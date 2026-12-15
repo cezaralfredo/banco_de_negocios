@@ -56,38 +56,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-$site = setting($pdo, 'site_name', 'CMS');
-$logo = setting($pdo, 'site_logo', '');
-?><!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Entrar | <?= e($site) ?></title>
-<?php if ($fav = setting($pdo, 'site_favicon', '')): ?><link rel="icon" href="../<?= e($fav) ?>"><?php endif; ?>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= e(asset('assets/css/admin.css', '../')) ?>">
-<style>:root{--wine:<?= e(theme_var('cor_primaria', '#9f1549')) ?>}.login-page{background:linear-gradient(135deg,<?= e(theme_var('hero_inicio', '#09213a')) ?>,<?= e(theme_var('cor_primaria', '#9f1549')) ?>)}</style>
-</head>
-<body class="login-page">
-<main class="login-box">
-  <a href="../index.php" class="brand login-brand">
-    <?php if ($logo): ?><img src="../<?= e($logo) ?>" alt="<?= e($site) ?>" style="max-height:56px;max-width:220px"><?php else: ?><strong><?= e(mb_strtoupper($site)) ?></strong><?php endif; ?>
-  </a>
-  <h1>Entrar no painel</h1>
-  <p class="muted">Acesse com o e-mail e a senha cadastrados.</p>
-  <?php if ($info): ?><p class="notice success"><?= e($info) ?></p><?php endif; ?>
-  <?php if ($erro): ?><p class="notice error" role="alert"><?= e($erro) ?></p><?php endif; ?>
-  <form class="admin-form" method="post" style="padding:0">
-    <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
-    <input type="hidden" name="voltar" value="<?= e($voltar) ?>">
-    <label>E-mail<input type="email" name="email" required autocomplete="username" value="<?= e($email) ?>" autofocus></label>
-    <label>Senha<input type="password" name="senha" required autocomplete="current-password"></label>
-    <button class="btn btn-primary" type="submit">Entrar</button>
-  </form>
-  <p class="muted mt-3"><a href="esqueci_senha.php" style="color:var(--wine);font-weight:700">Esqueci minha senha</a></p>
-  <?php if (BN_TENANT !== 'principal'): ?><p class="muted">Cliente: <?= e(BN_TENANT_DATA['nome'] ?? BN_TENANT) ?></p><?php endif; ?>
-</main>
-</body>
-</html>
+require_once __DIR__ . '/includes/auth_layout.php';
+auth_layout_open('Entrar');
+?>
+      <h1>Entrar no painel</h1>
+      <p class="muted">Acesse com o e-mail e a senha cadastrados.</p>
+      <?php if ($info): ?><p class="notice success" role="status"><?= e($info) ?></p><?php endif; ?>
+      <?php if ($erro): ?><p class="notice error" role="alert"><?= e($erro) ?></p><?php endif; ?>
+      <form class="admin-form" method="post">
+        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+        <input type="hidden" name="voltar" value="<?= e($voltar) ?>">
+        <label for="login-email">E-mail
+          <input id="login-email" type="email" name="email" required autocomplete="username" value="<?= e($email) ?>" placeholder="voce@empresa.com.br" autofocus>
+        </label>
+        <div class="admin-form-field">
+          <div class="auth-label-row"><label for="login-senha">Senha</label><a href="esqueci_senha.php">Esqueci minha senha</a></div>
+          <input id="login-senha" type="password" name="senha" required autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary" type="submit">Entrar</button>
+      </form>
+      <div class="auth-links">
+        <a href="../index.php">← Voltar ao site</a>
+        <?php if (BN_TENANT !== 'principal'): ?><span class="muted">Cliente: <?= e(BN_TENANT_DATA['nome'] ?? BN_TENANT) ?></span><?php endif; ?>
+      </div>
+<?php auth_layout_close(); ?>

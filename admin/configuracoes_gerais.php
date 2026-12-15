@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($tab === 'email' && isset($_POST['limpar_senha'])) { save_setting($pdo, 'smtp_senha', ''); $changed[] = 'smtp_senha'; }
     if ($tab === 'identidade') {
         try {
-            foreach (['site_logo' => 'logo', 'site_logo_compacto' => 'logo-compacto', 'site_favicon' => 'favicon', 'seo_og_imagem' => 'og'] as $k => $prefix) {
+            foreach (['site_logo' => 'logo', 'site_logo_compacto' => 'logo-compacto', 'site_logo_rodape' => 'logo-rodape', 'site_favicon' => 'favicon', 'seo_og_imagem' => 'og'] as $k => $prefix) {
                 $v = media_field_value($k, $prefix, $k === 'site_favicon' ? 256 : 1200, $k === 'site_favicon' ? 256 : 1200);
                 if ($v !== $s($k)) { save_setting($pdo, $k, $v); $changed[] = $k; }
             }
@@ -100,6 +100,7 @@ include __DIR__ . '/includes/header.php';
         <p class="muted">A identidade é do cliente: nome (aba Geral), logos, favicon e imagem padrão de compartilhamento. Cores e fontes ficam em <a href="temas.php">Temas e layout</a>.</p>
         <?= media_field('site_logo', $s('site_logo'), 'Logo principal', 'PNG ou SVG convertido em PNG, fundo transparente, até 2 MB.') ?>
         <?= media_field('site_logo_compacto', $s('site_logo_compacto'), 'Logo compacto (celular)', 'Versão menor/quadrada usada em telas pequenas.') ?>
+        <?= media_field('site_logo_rodape', $s('site_logo_rodape'), 'Logo para fundo escuro (rodapé)', 'Versão clara do logo. Sem ela, o rodapé usa o logo principal em branco.') ?>
         <?= media_field('site_favicon', $s('site_favicon'), 'Favicon', 'Ícone da aba do navegador — quadrado, ao menos 64×64.') ?>
         <?= media_field('seo_og_imagem', $s('seo_og_imagem'), 'Imagem padrão para redes sociais (Open Graph)', 'Usada quando a página não tem imagem própria. Recomendado 1200×630.') ?>
       <?php elseif ($tab === 'seo'): ?>

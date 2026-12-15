@@ -25,7 +25,7 @@ include __DIR__ . '/includes/header.php';
   <a class="back-link" href="noticias.php"><?= e(t('page.back')) ?></a>
   <div class="profile-layout">
     <article>
-      <div class="profile-hero" style="<?= !empty($news['imagem']) ? "background-image:linear-gradient(90deg,rgba(8,31,49,.88),rgba(8,31,49,.2)),url('" . e($news['imagem']) . "')" : '' ?>">
+      <div class="profile-hero" style="<?= !empty($news['imagem']) ? "background-image:linear-gradient(90deg,rgba(8,31,49,.94) 0%,rgba(8,31,49,.8) 60%,rgba(8,31,49,.45) 100%),url('" . e($news['imagem']) . "')" : '' ?>">
         <div class="profile-logo"><?= svg_icon('megafone', 'icon-hero-logo') ?></div>
         <div>
           <p class="eyebrow"><?= e(t('news.eyebrow')) ?></p>

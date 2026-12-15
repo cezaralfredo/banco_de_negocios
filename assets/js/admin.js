@@ -146,31 +146,10 @@
   });
 })();
 
-/* Menu lateral em accordion (sanfona): abre uma seção e fecha as demais */
+
+/* Menu lateral: mantém o item ativo visível quando a lista é maior que a tela */
 (() => {
-  const acc = document.querySelector('[data-side-accordion]');
-  if (!acc) return;
-  const groups = [...acc.querySelectorAll('.side-group')];
-  const setOpen = (g, open) => {
-    g.classList.toggle('is-open', open);
-    const btn = g.querySelector('[data-side-toggle]');
-    btn.setAttribute('aria-expanded', String(open));
-    g.querySelectorAll('.side-group-inner a').forEach(a => open ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'));
-  };
-  groups.forEach(g => g.querySelector('[data-side-toggle]').addEventListener('click', () => {
-    const willOpen = !g.classList.contains('is-open');
-    groups.forEach(o => { if (o !== g) setOpen(o, false); });
-    setOpen(g, willOpen);
-  }));
-  // Navegação por teclado entre os títulos das seções (setas, Home, End)
-  acc.addEventListener('keydown', e => {
-    const btns = groups.map(g => g.querySelector('[data-side-toggle]'));
-    const i = btns.indexOf(document.activeElement);
-    if (i < 0) return;
-    const go = j => { e.preventDefault(); btns[(j + btns.length) % btns.length].focus(); };
-    if (e.key === 'ArrowDown') go(i + 1);
-    if (e.key === 'ArrowUp') go(i - 1);
-    if (e.key === 'Home') go(0);
-    if (e.key === 'End') go(btns.length - 1);
-  });
+  const active = document.querySelector(".side-link.active");
+  const side = document.getElementById("adminSide");
+  if (active && side && active.offsetTop + active.offsetHeight > side.clientHeight) side.scrollTop = active.offsetTop - side.clientHeight / 2;
 })();
