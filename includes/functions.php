@@ -80,7 +80,7 @@ function placeholder_data(): array
    Migração automática do schema (executada uma única vez por versão)
    ========================================================================== */
 
-const SCHEMA_VERSION = 8;
+const SCHEMA_VERSION = 9;
 
 function ensure_schema(?PDO $pdo): void
 {
@@ -153,6 +153,9 @@ function ensure_schema(?PDO $pdo): void
 
     schema_upgrade_v7($pdo);
     schema_upgrade_v8($pdo);
+    // v9: conteúdo de demonstração vem instalado por padrão (uma única vez)
+    require_once __DIR__ . '/demo_conteudo.php';
+    demo_conteudo_auto($pdo);
     save_setting($pdo, 'schema_version', (string)SCHEMA_VERSION);
 }
 
